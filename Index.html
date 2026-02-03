@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Assistente de Live (TikTok) — Manual e Seguro</title>
+  <style>
+    :root{
+      --bg:#0b0b0f;
+      --panel:#11111a;
+      --text:#e9e9f2;
+      --muted:#a6a6b7;
+      --pink:#ff0050;
+      --cyan:#00f2ea;
+      --ok:#35d07f;
+      --warn:#ffcc66;
+      --danger:#ff4d4d;
+      --border: rgba(255,255,255,.08);
+      --shadow: 0 10px 30px rgba(0,0,0,.45);
+      --radius: 16px;
+      font-synthesis-weight: none;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(1200px 600px at 20% 0%, rgba(255,0,80,.12), transparent 60%),
+                  radial-gradient(900px 600px at 80% 10%, rgba(0,242,234,.10), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+    }
+    header{
+      padding:18px 18px 10px;
+      display:flex; gap:12px; align-items:center; justify-content:space-between;
+    }
+    .brand{
+      display:flex; flex-direction:column; gap:2px;
+    }
+    .brand h1{ margin:0; font-size:16px; letter-spacing:.2px; }
+    .brand small{ color:var(--muted); }
+    .pill{
+      padding:6px 10px; border:1px solid var(--border);
+      border-radius:999px; color:var(--muted);
+      background: rgba(255,255,255,.03);
+      display:flex; gap:8px; align-items:center;
+    }
+    main{
+      padding: 10px 18px 18px;
+      display:grid;
+      grid-template-columns: 1.25fr .95fr;
+      gap:14px;
+    }
+    @media (max-width: 980px){
+      main{ grid-template-columns: 1fr; }
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:14px;
+    }
+    .card h2{
+      margin:0 0 10px; font-size:14px; color:#f4f4ff;
+      display:flex; align-items:center; gap:8px;
+    }
+    .grid2{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+    .grid3{ display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px; }
+    .row{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    label{ font-size:12px; color:var(--muted); display:block; margin:0 0 6px; }
+    input[type="number"], input[type="text"], select{
+      width:100%;
+      background: rgba(0,0,0,.25);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding:10px 10px;
+      border-radius: 12px;
+      outline: none;
+    }
+    input[type="checkbox"]{ transform: scale(1.1); }
+    button{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      padding:10px 12px;
+      border-radius: 12px;
+      cursor:pointer;
+      transition: .15s ease;
+      user-select:none;
+    }
+    button:hover{ transform: translateY(-1px); background: rgba(255,255,255,.07); }
+    .primary{
+      border-color: rgba(255,0,80,.35);
+      background: linear-gradient(90deg, rgba(255,0,80,.22), rgba(0,242,234,.14));
+    }
+    .danger{
+      border-color: rgba(255,77,77,.35);
+      background: rgba(255,77,77,.10);
+    }
+    .ok{
+      border-color: rgba(53,208,127,.35);
+      background: rgba(53,208,127,.10);
+    }
+    .kpi{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:10px; border:1px solid var(--border); border-radius: 14px;
+      background: rgba(0,0,0,.18);
+    }
+    .kpi b{ font-size:16px; }
+    .muted{ color:var(--muted); }
+    .big{
+      font-size:26px; font-weight:700; letter-spacing:.3px;
+    }
+    .badge{
+      font-size:12px; padding:4px 8px; border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+    }
+    .accentP{ color: var(--pink); }
+    .accentC{ color: var(--cyan); }
+    .list{
+      margin-top:10px;
+      border-top: 1px dashed rgba(255,255,255,.10);
+      padding-top:10px;
+      max-height: 280px;
+      overflow:auto;
+    }
+    .logItem{
+      display:flex; justify-content:space-between; gap:10px;
+      padding:8px 10px;
+      border:1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom:8px;
+      background: rgba(0,0,0,.18);
+      align-items:center;
+    }
+    .logItem small{ color:var(--muted); }
+    .modalMask{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.55);
+      display:none;
+      align-items:center; justify-content:center;
+      padding:16px;
+    }
+    .modal{
+      width: min(680px, 100%);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(17,17,26,.98), rgba(10,10,15,.98));
+      box-shadow: 0 18px 60px rgba(0,0,0,.65);
+      padding:14px;
+    }
+    .modal h3{ margin:0 0 10px; font-size:15px; }
+    .quote{
+      padding:12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      line-height:1.35;
+    }
+    .hint{
+      border-left: 3px solid rgba(0,242,234,.55);
+      padding:10px 10px;
+      background: rgba(0,242,234,.06);
+      border-radius: 12px;
+      color: #dffcfb;
+      margin-top:10px;
+      font-size: 13px;
+    }
+    .tiny{ font-size:12px; color:var(--muted); }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">
+      <h1>Assistente de Live (TikTok) — <span class="accentP">manual</span> e <span class="accentC">seguro</span></h1>
+      <small>Sem auto‑click, sem bot. Só lembretes + frases + rotina pra aumentar engajamento real.</small>
+    </div>
+    <div class="pill">
+      <span class="badge">Sessão</span>
+      <span id="sessionState" class="muted">parada</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Left -->
+    <section class="card">
+      <h2>Controle da sessão</h2>
+
+      <div class="grid2">
+        <div>
+          <label>Intervalo aleatório (seg) para “pico de corações”</label>
+          <div class="grid2">
+            <input id="minSec" type="number" min="10" step="1" value="45" />
+            <input id="maxSec" type="number" min="10" step="1" value="90" />
+          </div>
+          <div class="tiny">Isso só gera lembretes. Você clica/fala manualmente.</div>
+        </div>
+
+        <div>
+          <label>Energia do lembrete (duração sugerida)</label>
+          <select id="burstLen">
+            <option value="5">5s (rápido)</option>
+            <option value="10" selected>10s (bom)</option>
+            <option value="15">15s (forte)</option>
+          </select>
+          <div class="tiny">Quando tocar, faça um “pico”: peça corações e interaja com nomes.</div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:12px;">
+        <button id="btnStart" class="primary">Iniciar</button>
+        <button id="btnStop" class="danger" disabled>Parar</button>
+        <button id="btnTest">Testar alerta</button>
+        <label style="display:flex; gap:8px; align-items:center; margin-left:auto;">
+          <input id="soundOn" type="checkbox" checked />
+          <span class="muted">som</span>
+        </label>
+        <label style="display:flex; gap:8px; align-items:center;">
+          <input id="notifOn" type="checkbox" />
+          <span class="muted">notificação</span>
+        </label>
+      </div>
+
+      <div class="grid3" style="margin-top:12px;">
+        <div class="kpi">
+          <div>
+            <div class="muted">Próximo lembrete em</div>
+            <div id="countdown" class="big">—</div>
+          </div>
+          <span class="badge" id="nextType">—</span>
+        </div>
+        <div class="kpi">
+          <div>
+            <div class="muted">Lembretes feitos</div>
+            <b id="doneCount">0</b>
+          </div>
+          <span class="badge ok">log</span>
+        </div>
+        <div class="kpi">
+          <div>
+            <div class="muted">Tempo ao vivo (neste app)</div>
+            <b id="elapsed">00:00</b>
+          </div>
+          <span class="badge">timer</span>
+        </div>
+      </div>
+
+      <div class="hint">
+        <b>Dica rápida anti‑flop:</b> nos primeiros 2–3 minutos, faça 2 picos de energia.
+        Fale alto, chame quem entrou, e dê um “motivo pra ficar” (meta, desafio, história).
+      </div>
+
+      <h2 style="margin-top:14px;">Frases prontas (pra você falar)</h2>
+      <div class="grid2">
+        <div>
+          <label>Categoria</label>
+          <select id="category">
+            <option value="hearts" selected>Corações</option>
+            <option value="follow">Seguir</option>
+            <option value="share">Compartilhar</option>
+            <option value="chat">Chat / perguntas</option>
+            <option value="hook">Gancho / retenção</option>
+          </select>
+        </div>
+        <div>
+          <label>&nbsp;</label>
+          <button id="btnNewLine" class="ok" style="width:100%;">Gerar frase</button>
+        </div>
+      </div>
+      <div id="lineBox" class="quote" style="margin-top:10px;">
+        Clique em “Gerar frase” pra receber uma fala pronta.
+      </div>
+
+      <div class="row" style="margin-top:10px;">
+        <button id="btnCopyLine">Copiar frase</button>
+        <span class="tiny">Copiar é opcional — o ideal é falar, não spam no chat.</span>
+      </div>
+    </section>
+
+    <!-- Right -->
+    <aside class="card">
+      <h2>Checklist rápido (manual)</h2>
+      <div class="grid2">
+        <div>
+          <label>Meta visível (ex.: “20k corações”)</label>
+          <input id="goalText" type="text" placeholder="Ex.: 20k corações = desafio" />
+        </div>
+        <div>
+          <label>“Pico de energia” a cada… (min)</label>
+          <input id="energyEveryMin" type="number" min="1" step="1" value="4" />
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:10px;">
+        <button id="btnMarkEnergy" class="primary">Marcar pico feito</button>
+        <button id="btnMarkHearts" class="ok">Marcar pedido de corações</button>
+        <button id="btnMarkChat">Marcar leitura do chat</button>
+      </div>
+
+      <div class="list" id="log"></div>
+
+      <div class="hint" style="border-left-color: rgba(255,0,80,.55); background: rgba(255,0,80,.06); color:#ffe4ee;">
+        <b>Importante:</b> este app <u>não</u> clica no TikTok, não aperta tecla e não injeta script.
+        Ele só te organiza pra gerar engajamento real.
+      </div>
+    </aside>
+  </main>
+
+  <!-- Modal -->
+  <div class="modalMask" id="mask">
+    <div class="modal">
+      <h3 id="modalTitle">Lembrete</h3>
+      <div id="modalBody" class="quote"></div>
+      <div class="row" style="margin-top:12px; justify-content:flex-end;">
+        <button id="btnSnooze">Adiar 30s</button>
+        <button id="btnDone" class="ok">Fiz agora</button>
+      </div>
+      <div class="tiny" style="margin-top:8px;">
+        Dica: faça o “pico” por <span id="burstLabel">10</span>s e cite 2–3 nomes do chat.
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  // -----------------------------
+  // Safe helpers
+  // -----------------------------
+  const $ = (id) => document.getElementById(id);
+
+  const state = {
+    running: false,
+    sessionStart: 0,
+    nextAt: 0,
+    nextKind: "pico",
+    tickTimer: null,
+    scheduleTimer: null,
+    done: 0,
+    log: [],
+    lastEnergyAt: 0,
+  };
+
+  const phrases = {
+    hearts: [
+      "Chuva de coração na tela por 10 segundos! Bora fazer essa live subir!",
+      "Se você chegou agora, manda coração pra eu saber que você tá aqui!",
+      "Quem tá me ouvindo, coraçãozinho sem parar por 5 segundinhos!",
+      "Vamos bater a meta: enche a tela de coração e eu começo o desafio!",
+      "Coração agora e comenta de onde você é que eu vou lendo!"
+    ],
+    follow: [
+      "Se você curte esse tipo de live, já me segue pra não perder as próximas!",
+      "Segue agora que eu vou escolher alguém do chat pra responder ao vivo!",
+      "Quem seguir agora, eu mando salve com o @!",
+      "Me segue e fica aqui: daqui a pouco tem parte mais legal!",
+      "Se for sua primeira vez aqui, bem-vindo(a)! Segue pra fortalecer!"
+    ],
+    share: [
+      "Compartilha a live com 1 pessoa e volta: vamos crescer juntos!",
+      "Se puder, manda pra um amigo — hoje tá bom demais aqui!",
+      "Compartilha agora e me diz no chat pra eu agradecer!",
+      "Bora lotar isso aqui: compartilha e chama a galera!",
+      "Se essa live te fizer companhia, compartilha com alguém que também precisa!"
+    ],
+    chat: [
+      "Comenta ‘EU’ no chat pra eu saber quem tá presente!",
+      "De 0 a 10, como tá seu dia hoje? Vou responder geral.",
+      "Qual cidade você tá assistindo? Quero ver de onde vem a tropa!",
+      "Pergunta do dia: você prefere manhã ou noite? Por quê?",
+      "Me conta uma coisa boa que aconteceu essa semana!"
+    ],
+    hook: [
+      "Fica 30 segundos aqui que eu vou te mostrar/contar uma coisa muito boa.",
+      "Já já eu vou fazer o desafio — mas só quando bater a meta do chat!",
+      "Se você chegou agora, senta aí: essa parte da live é a melhor!",
+      "Daqui a pouco eu vou responder uma pergunta polêmica do chat…",
+      "Me dá 1 minutinho e você vai entender por que essa live tá diferente hoje."
+    ],
+  };
+
+  function pick(arr){
+    if (!Array.isArray(arr) || arr.length === 0) return "—";
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
+
+  function randBetween(min, max){
+    min = Number(min); max = Number(max);
+    if (!Number.isFinite(min)) min = 45;
+    if (!Number.isFinite(max)) max = 90;
+    if (max < min) [min, max] = [max, min];
+    min = clamp(min, 10, 3600);
+    max = clamp(max, 10, 3600);
+    const r = min + Math.random() * (max - min);
+    return Math.round(r);
+  }
+
+  function fmtMMSS(sec){
+    sec = Math.max(0, Math.floor(sec));
+    const m = String(Math.floor(sec/60)).padStart(2,"0");
+    const s = String(sec%60).padStart(2,"0");
+    return `${m}:${s}`;
+  }
+
+  function beep(){
+    if (!$("soundOn").checked) return;
+    try{
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.value = 880;
+      g.gain.value = 0.04;
+      o.connect(g); g.connect(ctx.destination);
+      o.start();
+      setTimeout(() => { o.stop(); ctx.close(); }, 180);
+    }catch(e){
+      // ignore
+    }
+  }
+
+  async function ensureNotifPermission(){
+    if (!("Notification" in window)) return false;
+    if (Notification.permission === "granted") return true;
+    if (Notification.permission === "denied") return false;
+    const p = await Notification.requestPermission();
+    return p === "granted";
+  }
+
+  function notify(title, body){
+    if (!$("notifOn").checked) return;
+    if (!("Notification" in window)) return;
+    if (Notification.permission !== "granted") return;
+    new Notification(title, { body });
+  }
+
+  function addLog(kind, text){
+    const t = new Date();
+    state.log.unshift({ t: t.toISOString(), kind, text });
+    state.log = state.log.slice(0, 60);
+    renderLog();
+  }
+
+  function renderLog(){
+    const el = $("log");
+    if (!el) return;
+    el.innerHTML = "";
+    if (state.log.length === 0){
+      el.innerHTML = `<div class="tiny muted">Sem ações ainda. Quando você marcar algo, aparece aqui.</div>`;
+      return;
+    }
+    for (const item of state.log){
+      const d = new Date(item.t);
+      const time = d.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit", second:"2-digit"});
+      const div = document.createElement("div");
+      div.className = "logItem";
+      div.innerHTML = `
+        <div>
+          <b>${item.kind}</b><br/>
+          <small>${item.text || ""}</small>
+        </div>
+        <div class="muted">${time}</div>
+      `;
+      el.appendChild(div);
+    }
+  }
+
+  function openModal(title, body){
+    $("modalTitle").textContent = title;
+    $("modalBody").textContent = body;
+    $("burstLabel").textContent = $("burstLen").value;
+    $("mask").style.display = "flex";
+  }
+  function closeModal(){
+    $("mask").style.display = "none";
+  }
+
+  function chooseNextKind(){
+    // Mistura de lembretes: foco em corações + chat + share + follow
+    // (Tudo manual, só sugestão)
+    const bag = [
+      "pico_corações","pico_corações","pico_corações",
+      "ler_chat","ler_chat",
+      "pedir_compartilhar",
+      "pedir_seguir",
+      "gancho"
+    ];
+    return pick(bag);
+  }
+
+  function kindToPhrase(kind){
+    const goal = ($("goalText").value || "").trim();
+    switch(kind){
+      case "pico_corações":
+        return `${pick(phrases.hearts)}${goal ? " | Meta: " + goal : ""}`;
+      case "ler_chat":
+        return pick(phrases.chat);
+      case "pedir_compartilhar":
+        return pick(phrases.share);
+      case "pedir_seguir":
+        return pick(phrases.follow);
+      case "gancho":
+      default:
+        return pick(phrases.hook);
+    }
+  }
+
+  function scheduleNext(inSec){
+    const now = Date.now();
+    state.nextAt = now + inSec*1000;
+    state.nextKind = chooseNextKind();
+    $("nextType").textContent = state.nextKind.replaceAll("_"," ");
+    if (state.scheduleTimer) clearTimeout(state.scheduleTimer);
+
+    state.scheduleTimer = setTimeout(() => {
+      if (!state.running) return;
+      const title = "Hora do lembrete (manual)";
+      const msg = kindToPhrase(state.nextKind);
+      beep();
+      notify(title, msg);
+      openModal(title, msg);
+    }, inSec*1000);
+  }
+
+  function start(){
+    if (state.running) return;
+    state.running = true;
+    state.sessionStart = Date.now();
+    state.lastEnergyAt = Date.now();
+    $("sessionState").textContent = "rodando";
+    $("btnStart").disabled = true;
+    $("btnStop").disabled = false;
+
+    // Ask notification permission if toggle on
+    if ($("notifOn").checked) ensureNotifPermission();
+
+    // First reminder faster (warm-up)
+    scheduleNext(15);
+
+    state.tickTimer = setInterval(() => {
+      const now = Date.now();
+      const left = Math.max(0, Math.ceil((state.nextAt - now)/1000));
+      $("countdown").textContent = left ? fmtMMSS(left) : "agora";
+      $("elapsed").textContent = fmtMMSS(Math.floor((now - state.sessionStart)/1000));
+
+      // Energy every X min: only提醒 (manual)
+      const everyMin = Number($("energyEveryMin").value);
+      const everyMs = (Number.isFinite(everyMin) ? clamp(everyMin, 1, 60) : 4) * 60 * 1000;
+      if (state.running && (now - state.lastEnergyAt) >= everyMs){
+        state.lastEnergyAt = now;
+        addLog("Energia", "Sugestão: faz um pico agora (fala alto + chama nomes + pede coração).");
+      }
+    }, 250);
+  }
+
+  function stop(){
+    state.running = false;
+    $("sessionState").textContent = "parada";
+    $("btnStart").disabled = false;
+    $("btnStop").disabled = true;
+    $("countdown").textContent = "—";
+    $("nextType").textContent = "—";
+    if (state.tickTimer) clearInterval(state.tickTimer);
+    if (state.scheduleTimer) clearTimeout(state.scheduleTimer);
+    state.tickTimer = null;
+    state.scheduleTimer = null;
+    closeModal();
+  }
+
+  function markDone(kind, text){
+    state.done += 1;
+    $("doneCount").textContent = String(state.done);
+    addLog(kind, text || "");
+  }
+
+  // -----------------------------
+  // UI events
+  // -----------------------------
+  $("btnStart").addEventListener("click", start);
+  $("btnStop").addEventListener("click", stop);
+
+  $("btnTest").addEventListener("click", () => {
+    beep();
+    openModal("Teste de alerta", "Isso é só um teste. Quando tocar de verdade, você faz a ação manualmente.");
+  });
+
+  $("btnNewLine").addEventListener("click", () => {
+    const cat = $("category").value;
+    const line = pick(phrases[cat] || []);
+    $("lineBox").textContent = line;
+  });
+
+  $("btnCopyLine").addEventListener("click", async () => {
+    const text = $("lineBox").textContent || "";
+    try{
+      await navigator.clipboard.writeText(text);
+      addLog("Copiado", "Frase copiada para área de transferência.");
+    }catch(e){
+      addLog("Erro", "Não consegui copiar (permissão do navegador).");
+    }
+  });
+
+  $("notifOn").addEventListener("change", async () => {
+    if ($("notifOn").checked) {
+      const ok = await ensureNotifPermission();
+      if (!ok) addLog("Notificação", "Permissão negada no navegador.");
+      else addLog("Notificação", "Notificações ativadas.");
+    }
+  });
+
+  $("btnSnooze").addEventListener("click", () => {
+    closeModal();
+    if (!state.running) return;
+    scheduleNext(30);
+    addLog("Adiado", "Lembrete adiado por 30s.");
+  });
+
+  $("btnDone").addEventListener("click", () => {
+    closeModal();
+    markDone("Lembrete feito", `Tipo: ${state.nextKind.replaceAll("_"," ")}`);
+
+    // Next reminder random between min/max
+    const minSec = $("minSec").value;
+    const maxSec = $("maxSec").value;
+    const next = randBetween(minSec, maxSec);
+    scheduleNext(next);
+  });
+
+  $("btnMarkEnergy").addEventListener("click", () => {
+    markDone("Energia", "Pico feito (voz/ritmo + nomes + meta).");
+  });
+  $("btnMarkHearts").addEventListener("click", () => {
+    markDone("Corações", "Você pediu corações e incentivou o chat.");
+  });
+  $("btnMarkChat").addEventListener("click", () => {
+    markDone("Chat", "Você leu/ respondeu o chat (nomes + perguntas).");
+  });
+
+  // init
+  renderLog();
+})();
+</script>
+</body>
+</html>
